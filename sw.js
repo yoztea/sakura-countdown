@@ -1,4 +1,4 @@
-const CACHE = 'sakura-v3';
+const CACHE = 'sakura-v4';
 const ASSETS = [
   './',
   './index.html',

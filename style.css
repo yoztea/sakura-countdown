@@ -138,6 +138,23 @@ input {
   transform: scale(1.3);
 }
 
+.card.anim-next .title,
+.card.anim-next .countdown {
+  animation: slide-from-right 220ms ease-out;
+}
+.card.anim-prev .title,
+.card.anim-prev .countdown {
+  animation: slide-from-left 220ms ease-out;
+}
+@keyframes slide-from-right {
+  from { transform: translateX(36px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-from-left {
+  from { transform: translateX(-36px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 .add-btn {
   width: 56px;
   height: 56px;

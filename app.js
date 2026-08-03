@@ -90,8 +90,7 @@ if (typeof document !== 'undefined') {
       dot.className = 'dot' + (i === state.current ? ' dot-on' : '');
       dot.setAttribute('aria-label', `切换到 ${ev.title}`);
       dot.addEventListener('click', () => {
-        state.current = i;
-        renderAll();
+        setCurrent(i, i > state.current ? 1 : -1);
       });
       // 长按删除
       let pressTimer = null;
@@ -122,6 +121,20 @@ if (typeof document !== 'undefined') {
       dot.addEventListener('touchcancel', cancelPress);
       host.appendChild(dot);
     });
+  }
+
+  function setCurrent(next, direction) {
+    // direction: 1=前进(滑入从右), -1=后退(滑入从左), 0=无动画
+    if (next === state.current) return;
+    const card = document.querySelector('.card');
+    if (direction !== 0 && card) {
+      card.classList.remove('anim-next', 'anim-prev');
+      void card.offsetWidth; // 强制 reflow 以重放动画
+      card.classList.add(direction > 0 ? 'anim-next' : 'anim-prev');
+      setTimeout(() => card.classList.remove('anim-next', 'anim-prev'), 260);
+    }
+    state.current = next;
+    renderAll();
   }
 
   function renderAll() {
@@ -244,13 +257,11 @@ if (typeof document !== 'undefined') {
       if (Math.abs(dx) < Math.abs(dy) * 1.5) return;
       if (dx < 0) {
         if (state.current < state.events.length - 1) {
-          state.current++;
-          renderAll();
+          setCurrent(state.current + 1, 1);
         }
       } else {
         if (state.current > 0) {
-          state.current--;
-          renderAll();
+          setCurrent(state.current - 1, -1);
         }
       }
     });

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#FFB7C5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>樱花倒数</title>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1 class="title" id="sc-title">—</h1>
+
+      <div class="countdown">
+        <div class="cell">
+          <div class="num-big" id="sc-days">0</div>
+          <div class="label">天</div>
+        </div>
+        <div class="cell">
+          <div class="num-mid" id="sc-hours">--</div>
+          <div class="label">时</div>
+        </div>
+        <div class="cell">
+          <div class="num-mid" id="sc-mins">--</div>
+          <div class="label">分</div>
+        </div>
+        <div class="cell">
+          <div class="num-mid" id="sc-secs">--</div>
+          <div class="label">秒</div>
+        </div>
+      </div>
+
+      <nav class="dots" id="sc-dots" aria-label="事件切换"></nav>
+    </section>
+
+    <button class="add-btn" id="sc-add" aria-label="新建事件">
+      <svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">
+        <g fill="#FFB7C5">
+          <circle cx="50" cy="30" r="16"/>
+          <circle cx="78" cy="50" r="16"/>
+          <circle cx="68" cy="80" r="16"/>
+          <circle cx="32" cy="80" r="16"/>
+          <circle cx="22" cy="50" r="16"/>
+        </g>
+        <circle cx="50" cy="56" r="9" fill="#FFD3DC"/>
+        <g stroke="#FFB7C5" stroke-width="3" stroke-linecap="round">
+          <line x1="50" y1="46" x2="50" y2="30"/>
+          <line x1="50" y1="46" x2="64" y2="42"/>
+          <line x1="50" y1="46" x2="36" y2="42"/>
+        </g>
+      </svg>
+    </button>
+
+    <div class="modal" id="sc-modal" hidden>
+      <div class="modal-card">
+        <h2>新建事件</h2>
+        <label class="field">标题
+          <input id="sc-in-title" type="text" placeholder="我们的旅行" autocomplete="off">
+        </label>
+        <label class="field">日期
+          <input id="sc-in-date" type="date">
+        </label>
+        <label class="field">时间
+          <input id="sc-in-time" type="time" value="00:00">
+        </label>
+        <label class="field">emoji
+          <input id="sc-in-emoji" type="text" maxlength="2" placeholder="🌸" autocomplete="off">
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="sc-cancel" class="btn-ghost">取消</button>
+          <button type="button" id="sc-save" class="btn-primary">保存</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="petals" id="sc-petals" aria-hidden="true"></div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    }
+  </script>
+</body>
+</html>

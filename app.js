@@ -222,6 +222,38 @@ if (typeof document !== 'undefined') {
     $('#sc-modal').addEventListener('click', (e) => {
       if (e.target.id === 'sc-modal') closeModal();
     });
+
+    // 左右滑动切换事件
+    let touchStart = null;
+    const SWIPE_THRESHOLD = 40;
+    const card = document.querySelector('.card');
+    card.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.add-btn, .dot, .del-btn, #sc-modal, .modal-card, input, button')) return;
+      const t = e.touches[0];
+      touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+    }, { passive: true });
+    card.addEventListener('touchend', (e) => {
+      if (!touchStart) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+      const dt = Date.now() - touchStart.time;
+      touchStart = null;
+      if (dt > 600) return;
+      if (Math.abs(dx) < SWIPE_THRESHOLD) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0) {
+        if (state.current < state.events.length - 1) {
+          state.current++;
+          renderAll();
+        }
+      } else {
+        if (state.current > 0) {
+          state.current--;
+          renderAll();
+        }
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
